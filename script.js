@@ -5,6 +5,10 @@
       const STORAGE_KEY = 'smart_trash_bin_supabase_cfg_v1';
       const TABLE_NAME = 'smart_trash_bin';
       const POLLING_INTERVAL_MS = 30000;
+      const DEFAULT_CONFIG = {
+        url: 'https://awnvhyfvjbwnlxebhixd.supabase.co',
+        anonKey: 'sb_publishable_ZLa2JLZD76khD1C4CgSUAw_NiCBsZbQ'
+      };
 
       let client = null;
       let realtimeChannel = null;
@@ -16,7 +20,7 @@
       function getSavedConfig() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return null;
+          if (!raw) return { ...DEFAULT_CONFIG };
           const parsed = JSON.parse(raw);
           if (parsed && parsed.url && parsed.anonKey) {
             return {
@@ -27,7 +31,7 @@
         } catch (err) {
           console.error('Gagal membaca konfigurasi Supabase:', err);
         }
-        return null;
+        return { ...DEFAULT_CONFIG };
       }
 
       function saveConfig(url, anonKey) {
